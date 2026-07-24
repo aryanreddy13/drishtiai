@@ -1,0 +1,16 @@
+[
+  {
+    "event_id": "80079046",
+    "track_id": 1,
+    "zone_id": null,
+    "class_name": "person",
+    "start_frame": 127,
+    "end_frame": 223,
+    "start_timestamp": 4.277933333333333,
+    "end_timestamp": 7.483133333333334,
+    "duration_seconds": 3.2052000000000005,
+    "avg_motion_score": 0.0054,
+    "max_confidence": 0.5887451171875,
+    "clip_path": "outputs/events/event_80079046.mp4"
+  }
+]
