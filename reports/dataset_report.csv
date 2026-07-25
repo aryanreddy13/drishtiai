@@ -1,0 +1,5 @@
+Dataset,Images,Annotations,Removed annotations,Empty labels,Skipped labels,Duplicate images removed,Final images,Final annotations
+cheating_dataset,324,387,0,0,0,0,324,387
+cheating_actions,1798,2631,1802,972,0,0,1798,829
+phone_dataset,7164,9674,19,33,0,0,7164,9655
+exam_dataset,362,6432,4416,101,0,0,362,2016

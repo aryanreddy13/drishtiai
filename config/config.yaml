@@ -1,0 +1,81 @@
+# Configuration for Video Analytics System
+
+debug:
+  enabled: true
+  save_images: true
+  show_images: false
+  output_dir: outputs/debug/
+  save_every_n_frames: 1
+  
+video:
+  input_path: "sample.mp4"
+  skip_initial_frames: 30
+  frame_sample_rate: 1
+  max_consecutive_corrupt_frames: 10
+  sampling:
+    target_fps: 5
+
+preprocessing:
+  resize_width: 640
+  resize_height: 480
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: [8, 8]
+  brightness_jump_threshold: 50.0
+  enable_stabilization: false
+
+motion_detection:
+  algorithm: mog2        # mog2 | knn | optical_flow
+  mog2:
+    history: 500
+    var_threshold: 16
+    detect_shadows: true
+  morphology:
+    kernel_size: 5
+    iterations: 2
+  min_motion_area: 500
+  warmup_frames: 30
+  global_motion_suppression:
+    enabled: true
+    threshold_percentage: 70   # if motion_percentage exceeds this, likely lighting artifact not real activity
+  optical_flow:
+    enabled: false
+
+object_detection:
+  model_path: "models/yolov8n.pt"
+  confidence_threshold: 0.3
+  device: "cpu"              # cpu | cuda
+  classes_of_interest: ["person", "cell phone", "book", "laptop", "backpack"]  # NOTE: book/backpack/laptop are proxies for exam-relevant objects (paper/chit, bag, device) until the model is fine-tuned on custom classes.
+  sahi:
+    enabled: true
+    slice_height: 512
+    slice_width: 512
+    overlap_height_ratio: 0.2
+    overlap_width_ratio: 0.2
+    postprocess_type: "NMS"
+    postprocess_match_threshold: 0.5
+
+tracking:
+  max_age: 15
+  iou_threshold: 0.3
+
+zones:
+  # Example: [ {id: 1, name: "Seat A", polygon: [[100, 100], [200, 100], [200, 200], [100, 200]]} ]
+  []
+
+event_segmentation:
+  # NOTE: These thresholds (0.005/0.002) were calibrated from a single 9s test clip (one person dancing).
+  # They should be re-validated once real exam-hall footage or a fine-tuned model is available, 
+  # and not treated as final production values.
+  start_threshold: 0.005
+  start_n_frames: 2
+  end_threshold: 0.002
+  end_m_frames: 5
+
+heatmap:
+  colormap: "COLORMAP_JET"
+  alpha: 0.02
+  output_path: "outputs/heatmap.png"
+
+output:
+  timeline_json_path: "outputs/timeline.json"
+  sqlite_db_path: "outputs/events.db"

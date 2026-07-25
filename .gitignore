@@ -1,0 +1,39 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Datasets & Data (EXCLUDED)
+datasets/
+cleaned_datasets/
+merged_dataset/
+custom_image/
+verification_samples/
+skipped/
+
+# Video & Image raw media
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Training Runs & Heavy Checkpoints
+runs/
+logs/
+
+# Pipeline Outputs & Media
+outputs/clips/
+outputs/debug/
+outputs/events/
+outputs/*.db
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
